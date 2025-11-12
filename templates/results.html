@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Mathify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons8-math-48.png') }}">
+</head>
+<body>
+    <div class="full-page-center results-page">
+        <h1>Quiz Complete!</h1>
+        <div class="results-box">
+            <p class="results-username">{{ username }}</p>
+            <p class="results-difficulty">Difficulty: <strong>{{ difficulty.upper() }}</strong></p>
+            <p class="results-score">Your Score</p>
+            <p class="results-number">{{ score }}/{{ total }}</p>
+            <p class="results-percentage">{{ (score / total * 100)|int }}%</p>
+        </div>
+        <div class="results-actions">
+            <a href="{{ url_for('difficulty') }}" class="btn btn-primary">Take Another Quiz</a>
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">View History</a>
+            <a href="{{ url_for('leaderboard') }}" class="btn btn-secondary">Leaderboard</a>
+            <a href="{{ url_for('home') }}" class="btn btn-logout">Home</a>
+        </div>
+    </div>
+</body>
+</html>

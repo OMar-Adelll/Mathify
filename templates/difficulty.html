@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Difficulty - Mathify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons8-math-48.png') }}">
+</head>
+<body>
+    <div class="full-page-center">
+        <h1>Choose Difficulty</h1>
+        <p class="subtitle">Select your challenge level</p>
+        <form method="POST" action="{{ url_for('start_quiz') }}" class="difficulty-form">
+            <div class="difficulty-options">
+                <label class="difficulty-card">
+                    <input type="radio" name="difficulty" value="easy" required>
+                    <div class="difficulty-content">
+                        <h3>Easy</h3>
+                        <p>Numbers 1-10<br>Basic operations</p>
+                    </div>
+                </label>
+                <label class="difficulty-card">
+                    <input type="radio" name="difficulty" value="medium" checked>
+                    <div class="difficulty-content">
+                        <h3>Medium</h3>
+                        <p>Numbers 5-20<br>All operations</p>
+                    </div>
+                </label>
+                <label class="difficulty-card">
+                    <input type="radio" name="difficulty" value="hard" required>
+                    <div class="difficulty-content">
+                        <h3>Hard</h3>
+                        <p>Numbers 10-50<br>Complex math</p>
+                    </div>
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Start Quiz</button>
+        </form>
+        <div style="margin-top: 30px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">View History</a>
+            <a href="{{ url_for('leaderboard') }}" class="btn btn-secondary">Leaderboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Mathify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons8-math-48.png') }}">    
+</head>
+<body>
+    <div class="quiz-page">
+        <header class="quiz-header">
+            <h1>🧮 Math Quiz</h1>
+            <p class="score">{{ username }} | Score: <span class="score-value">{{ score }}</span>/{{ quiz_limit }}</p>
+            <p class="progress">Question {{ questions_answered + 1 }} of {{ quiz_limit }}</p>
+        </header>
+
+        <main class="quiz-main">
+            <div class="quiz-container">
+                <p class="quiz-question">{{ question }}</p>
+                <form method="POST" class="quiz-form">
+                    <input type="number" name="answer" placeholder="Your answer" required autofocus>
+                    <button type="submit" class="btn-submit">Submit Answer</button>
+                </form>
+            </div>
+        </main>
+
+        <footer class="quiz-footer">
+            <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+        </footer>
+    </div>
+</body>
+</html>

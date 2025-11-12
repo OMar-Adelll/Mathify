@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Mathify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons8-math-48.png') }}">
+</head>
+<body>
+    <div class="full-page-center leaderboard-page">
+        <h1>Leaderboard</h1>
+        <p class="subtitle">Top Mathify Masters</p>
+        
+        {% if leaderboard %}
+        <div class="leaderboard-container">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th class="rank">Rank</th>
+                        <th class="username-col">Username</th>
+                        <th class="score-col">Average Score</th>
+                        <th class="attempts">Attempts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for username, avg_percentage, attempts in leaderboard %}
+                    <tr class="{% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% endif %}">
+                        <td class="rank">{{ loop.index }}</td>
+                        <td class="username-cell">{{ username }}</td>
+                        <td class="score-cell">{{ avg_percentage|int }}%</td>
+                        <td class="attempts-cell">{{ attempts }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="no-data">No scores yet. Be the first to take a quiz!</p>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{{ url_for('difficulty') }}" class="btn btn-primary">Take a Quiz</a>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Home</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

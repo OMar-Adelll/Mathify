@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz History - Mathify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons8-math-48.png') }}">
+</head>
+<body>
+    <div class="full-page-center history-page">
+        <h1>Your Quiz History</h1>
+        <p class="subtitle">{{ username }}'s Performance</p>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <p class="stat-label">Total Quizzes</p>
+                <p class="stat-value">{{ total_quizzes }}</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Questions Correct</p>
+                <p class="stat-value">{{ total_correct }}</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Average Score</p>
+                <p class="stat-value">{{ (overall_percentage)|int }}%</p>
+            </div>
+        </div>
+
+        {% if quiz_history %}
+        <div class="history-table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Difficulty</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for quiz in quiz_history %}
+                    <tr>
+                        <td>{{ quiz[3] }}</td>
+                        <td><span class="difficulty-badge-small">{{ quiz[2].upper() }}</span></td>
+                        <td>{{ quiz[0] }}/{{ quiz[1] }}</td>
+                        <td>{{ (quiz[0] / quiz[1] * 100)|int }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="no-data">No quiz history yet. Start your first quiz!</p>
+        {% endif %}
+
+        <div class="action-buttons">
+            <a href="{{ url_for('difficulty') }}" class="btn btn-primary">Take a Quiz</a>
+            <a href="{{ url_for('leaderboard') }}" class="btn btn-secondary">Leaderboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

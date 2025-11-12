@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons8-math-48.png') }}">
+</head>
+<body>
+    <div class="full-page-center">
+        <h1>Mathify</h1>
+        <p class="subtitle">Test your math skills!</p>
+        {% if session.get('user_id') %}
+        <div class="buttons">
+            <a href="{{ url_for('difficulty') }}" class="btn btn-primary">Start Quiz</a>
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">Your Stats</a>
+            <a href="{{ url_for('leaderboard') }}" class="btn btn-secondary">Leaderboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+        </div>
+        {% else %}
+        <div class="buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
